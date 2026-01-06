@@ -1,0 +1,784 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBNS Sugar Mill</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+ 
+    }
+    
+    body {
+  background: 
+    linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), /* opacity layer */
+    url("ChatGPT\ Image\ Aug\ 10\,\ 2025\,\ 12_44_03\ AM.png"); /* image path yahan de */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+nav {
+  background-color: rgba(10, 86, 10, 0.8);
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: rgb(248, 248, 245);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 600;
+}
+nav a:hover{
+  text-decoration: underline;
+  color: rgb(197, 203, 38);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0d5f1f;
+  margin-top: 70px;
+}
+
+.top-header .logo {
+  height: 150px;
+  width: auto;
+}
+
+.company-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  text-align: center;
+  color: #a59b08;
+}
+
+.legacy-image-section {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.legacy-img {
+  width: 90%;
+  max-width: 50vh;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.rai img{
+  width: 20%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.card img:hover{
+  box-shadow: 10px 20px 50px rgb(247, 248, 249);
+  scale: 1.1;
+  border-top: #55a2e6;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f2f5f2;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+form label {
+  font-weight: bold;
+  text-align: left;
+}
+
+form input, form select, form textarea {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 0.75rem;
+  background-color: #0d5f1f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+footer {
+  background-color: #0d5f1f;
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+}
+/* Basic styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 10px 20px;
+  color: white;
+  position: relative;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background-color: #333;
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+:root{
+      --primary:#0d5f1f;
+      --accent:#a59b08;
+      --ink:#222;
+      --bg:#fffaf0;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --ring:rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:'Montserrat',sans-serif; color:var(--ink); background:var(--bg);
+    }
+    /* Top bar (simple, you can swap with your site navbar) */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(0,0,0,.85); color:#fff;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 20px;
+    }
+    .topbar .brand{font-weight:700; letter-spacing:.3px}
+    .topbar a{color:#fff; text-decoration:none; margin-left:18px; font-weight:600}
+    .topbar a:hover{color:#d1fae5; text-decoration:underline}
+
+    /* Hero */
+    .hero{
+      min-height:38vh;
+      background:url('ethanol-hero.jpg') center/cover no-repeat, linear-gradient(120deg,#083a12,#0d5f1f);
+      display:grid; place-items:center; text-align:center; color:#fff; position:relative;
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0; background:rgba(0,0,0,.35);
+    }
+    .hero-inner{position:relative; padding:60px 16px; max-width:1100px}
+    .hero h1{margin:0 0 10px; font-size:clamp(28px,4vw,44px); font-weight:700; color: #a59b08;}
+    .hero p{margin:0 auto; max-width:850px; font-size:clamp(14px,2vw,18px); opacity:.95}
+
+    /* Container & sections */
+    .container{max-width:1100px; margin:0 auto; padding:48px 16px}
+    h2.section-title{
+      font-size:clamp(22px,3vw,30px); margin:0 0 18px; color:var(--primary)
+    }
+    .muted{color:var(--muted)}
+
+    /* Fast facts */
+    .facts{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    }
+    .fact{
+      background:var(--card); border-radius:14px; padding:18px 16px;
+      box-shadow:0 10px 30px var(--ring); text-align:center;
+    }
+    .fact .kicker{font-size:12px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase}
+    .fact .value{font-size:28px; font-weight:700; color:var(--accent); margin:8px 0 4px}
+    .fact .desc{font-size:14px; color:var(--ink)}
+
+    /* Process timeline */
+    .timeline{
+      display:grid; gap:18px; margin-top:16px;
+    }
+    .step{
+      display:grid; grid-template-columns:140px 1fr; gap:16px;
+      background:var(--card); border-radius:14px; padding:16px; box-shadow:0 8px 24px var(--ring);
+      align-items:center;
+    }
+    .step img{
+      width:100%; height:100px; object-fit:cover; border-radius:10px;
+      background:#e5e7eb;
+    }
+    .step h3{margin:0 0 6px; font-size:18px}
+    .step p{margin:0; color:var(--muted); line-height:1.6}
+
+    /* Applications & Sustainability cards */
+    .grid-2{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:18px;
+    }
+    .card{
+      background:var(--card); border-radius:14px; padding:18px; box-shadow:0 8px 24px var(--ring);
+    }
+    .card ul{margin:10px 0 0 18px}
+    .card li{margin:6px 0}
+
+    /* Media */
+    .media{margin-top:8px; display:grid; gap:12px}
+    .media iframe, .media img{
+      width:100%; height:360px; border:0; border-radius:12px; background:#000;
+    }
+
+    /* CTA */
+    .cta{
+      margin-top:24px; background:linear-gradient(120deg,#0d5f1f,#063010);
+      color:#fff; border-radius:16px; padding:24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+      box-shadow:0 12px 36px rgba(13,95,31,.35);
+    }
+    .cta h3{margin:0; font-size:22px}
+    .cta p{margin:0; opacity:.95}
+    .cta .actions{margin-left:auto; display:flex; gap:10px}
+    .btn{
+      display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; text-decoration:none
+    }
+    .btn.light{background:#f3f4f6; color:#111}
+    .btn.outline{border:2px solid #d1fae5; color:#fff}
+
+    /* Footer note */
+    .note{font-size:12px; color:var(--muted); margin-top:10px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .facts{grid-template-columns:1fr 1fr}
+      .grid-2{grid-template-columns:1fr}
+      .step{grid-template-columns:1fr}
+      .step img{height:180px}
+    }
+    @media (max-width:560px){
+      .facts{grid-template-columns:1fr}
+      .media iframe, .media img{height:240px}
+      .cta{flex-direction:column; align-items:flex-start}
+      .cta .actions{margin-left:0}
+    }
+  
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown button style */
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;  /* yaha white kar diya */
+  font-weight: bold;
+  padding: 10px 15px;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+
+/* Hide dropdown content by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(250, 250, 250, 0.864);
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  color: rgb(15, 15, 15);
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Optional hover effect */
+.dropdown-content a:hover {
+  background-color: #323131;
+}
+h2{
+    color: #a59b08;
+}
+h3{
+    color: #a59b08;
+}
+
+#our-brands {
+        padding: 60px 20px;
+        background: linear-gradient(to right, #fff8e1, #f1f8e9);
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    #our-brands h2 {
+        font-size: 32px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    #our-brands p {
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 40px;
+    }
+
+    /* Container */
+    .brands-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    /* Card Styling */
+    .brand-card {
+        width: 260px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand-card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Image Styling */
+    .brand-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .brand-card:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Text Styling */
+    .brand-card h3 {
+        margin: 15px 0 5px;
+        font-size: 20px;
+        color: #222;
+    }
+
+    .brand-card p {
+        font-size: 14px;
+        color: #666;
+        padding: 0 15px;
+        min-height: 40px;
+    }
+
+    /* Button Styling */
+    .buy-btn {
+        display: inline-block;
+        margin: 15px auto 20px;
+        padding: 10px 25px;
+        background: #2c7a7b;
+        color: white;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background 0.3s ease;
+    }
+
+    .buy-btn:hover {
+        background: #205f60;
+    }
+
+    .jaggery-btn {
+        background: #d97706;
+    }
+
+    .jaggery-btn:hover {
+        background: #b65f04;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .brands-container {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="navbar">RBNS Sugar Mill</div>
+    <div>
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About Us</a>
+      <a href="./services.html">Services</a>
+      <a href="./joinus.html">Join Us</a>
+      <a href="#contact">Contact</a>
+    <div class="dropdown">
+      <button class="dropbtn">Leadership</button>
+      <div class="dropdown-content">
+        <a href="./leadership.html#board">Board of Directors</a>
+        <a href="./management.html">Management Team</a>
+      </div>
+    </div>
+  </nav>  <div class="top-header">
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Left" class="logo" />
+    <h1 class="company-name">Rai Bahadur Narain Singh Sugar Mill</h1>
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Right" class="logo" />
+  </div>  <section class="legacy-image-section">
+    
+     </section>  
+
+     <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>The Production of sweetness</h1>
+      <p>
+        Sweetness From the Sugarcane Field to the cup of Tea, Which spread love to the life, this is how we are spreading the "Sweetness With Trust"
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Intro + Facts -->
+    <section>
+      <h2 class="section-title">Overview & Fast Facts</h2>
+      <p class="muted">
+        Sugar production is a fascinating blend of agriculture and industry. At RBNS Sugar Mill, we transform freshly harvested sugarcane into pure, high-quality sugar through a series of carefully controlled steps. From cane harvesting and juice extraction to crystallization and packaging, every stage is designed to preserve natural sweetness while ensuring the highest standards of quality. This process not only supports local farmers but also powers allied industries like ethanol production and renewable energy generation.
+      </p>
+      <p class="muted">
+        Did you know that sugarcane is not only a source of sugar but also a renewable energy resource? The fibrous residue left after juice extraction, called bagasse, is used as biofuel to power the mill — meaning that the sugar you enjoy might have been produced with clean, green energy from the same plant!
+    </p>
+
+      <div class="facts" style="margin-top:14px">
+        <div class="fact">
+          <div class="kicker">Plant Capacity</div>
+          <div class="value">13000 TCD</div>
+          <div class="desc">Multi Grade Sugar</div>
+        </div>
+        <div class="fact">
+          <div class="kicker">Sugarcane Crushed in season 2024-2025</div>
+          <div class="value">13.34 Lac Tonnes</div>
+          <div class="desc">with a recovery rate of 9.63%</div>
+        </div>
+        <div class="fact">
+          <div class="kicker">Feedstock</div>
+          <div class="value">Molasses</div>
+          <div class="desc">C-heavy / B-heavy (as applicable)</div>
+        </div>
+      </div>
+      <div class="note">* Update figures with your verified specifications.</div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section style="margin-top:34px">
+      <h2 class="section-title">Production Process</h2>
+      <div class="timeline">
+        <div class="step">
+          <img src="https://static01.nyt.com/images/2024/03/05/multimedia/00india-sugar-04-pjvt/00india-sugar-04-pjvt-mediumSquareAt3X.jpg" alt="Sugarcane Harvesting">
+          <div>
+            <h3>1) Sugarcane Harvesting</h3>
+            <p>
+              Sugarcane is harvested from the fields either manually using machetes or mechanically with harvesters. The harvested cane is quickly transported to the mill to preserve its sugar content.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.ragus.co.uk/wp-content/uploads/2022/07/Sugarcane_to_Sugar_Crystals_02_ragus_dayfourA34I9037_edit_1295pxWide_FW-1024x633.jpg" alt="crushing">
+          <div>
+            <h3>2) Crushing of sugarcane and extraction of juice</h3>
+            <p>
+              The prepared cane is crushed in a series of mills to extract the sweet juice. The leftover fibrous material (bagasse) is separated and used as fuel for the mill’s boilers.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.sri.org.au/wp-content/uploads/2015/02/Short-Retention-Clarifier.jpg" alt="Clarification">
+          <div>
+            <h3>3) Juice Clarification</h3>
+            <p>
+              The extracted juice contains impurities, so it is heated and treated with lime to neutralize acids. The impurities settle down and are removed.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.thermaxglobal.com/wp-content/uploads/2020/03/SUGAR-2.jpg" alt="Evaporation">
+          <div>
+            <h3>4) Evaporation</h3>
+            <p>
+              The clarified juice is concentrated by evaporating water in multiple stages until it becomes a thick syrup.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.researchgate.net/publication/351181535/figure/fig2/AS:11431281175978829@1689977940376/Crystallization-section-of-sugar-factory.png" alt="crystallization">
+          <div>
+            <h3>5)crystallization</h3>
+            <p>
+              The syrup is seeded with tiny sugar crystals, encouraging the formation of larger crystals. This mixture, called "massecuite," contains both sugar crystals and molasses.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.ashokamachines.com/wp-content/uploads/2017/07/Centrifuges-2.jpg" alt="Centrifuging">
+          <div>
+            <h3>6) Centrifuging</h3>
+            <p>
+              The massecuite is spun in centrifuges to separate sugar crystals from molasses. The raw sugar is then washed and dried.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.grecianmagnesite.com/sites/default/files/2021-03/shutterstock_693307864.jpg" alt="refining">
+          <div>
+            <h3>7) Refining</h3>
+            <p>
+              In some cases, raw sugar is further refined to produce pure white sugar, free of any remaining molasses.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://assets.bwbx.io/images/users/iqjWHBFdfxIU/i8H6V4wkRTRA/v1/-1x-1.webp" alt="packaging">
+          <div>
+            <h3>8) Packaging & Storage</h3>
+            <p>
+              The final product is weighed, packed, and stored for distribution to markets, industries, and households.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="our-brands">
+    <h2>Our Brands</h2>
+    <p>Proudly bringing you the finest sugar and jaggery from RBNS Sugar Mill.</p>
+    
+    <div class="brands-container">
+        
+        <!-- Sugar Pack -->
+        <div class="brand-card">
+            <img src="WhatsApp Image 2025-08-14 at 23.59.53_sugar.jpg" alt="RBNS Sugar 1kg">
+            <h3>NARIAN SUGAR - 1kg</h3>
+            <p>Pure, sweet, and perfect for your daily needs.</p>
+            <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+
+        <!-- Jaggery Pack -->
+        <div class="brand-card">
+            <img src="WhatsApp Image 2025-08-14 at 23.59.53_a2cf517b.jpg" alt="RBNS Jaggery">
+            <h3>NARIAN GUD</h3>
+            <p>Traditional taste, naturally rich in minerals.</p>
+            <a href="#" class="buy-btn jaggery-btn">Buy Now</a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Applications & Sustainability -->
+    <section style="margin-top:34px">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:6px">Applications</h2>
+          <ul>
+            <li>Sweetener in Food & Beverages – Used in sweets, bakery products, soft drinks, jams, and countless recipes to enhance taste.</li>
+            <li>Preservative – High sugar concentration prevents microbial growth, making it essential in jams, jellies, and syrups.</li>
+            <li>Fermentation – Serves as a raw material in producing ethanol, alcoholic beverages, and biofuels.</li>
+            <li>Pharmaceutical & Medical Uses – Used in cough syrups, energy supplements, and as a binding agent in tablets.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:6px">Sustainability</h2>
+          <ul>
+            <li>Efficient Water Management – Using drip irrigation and recycling water from sugarcane processing to reduce freshwater usage.</li>
+            <li>Energy from Bagasse – Using the leftover fibrous residue (bagasse) as biomass fuel to generate electricity for the mill and surrounding communities.</li>
+            <li>Waste-to-Value – Converting by-products like molasses into ethanol and filter mud into organic fertilizer.</li>
+            <li>Reducing Carbon Footprint – Implementing cleaner production technologies and optimizing transportation to lower greenhouse gas emissions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media (Video / Diagram) -->
+    <section style="margin-top:34px">
+      <h2 class="section-title">Watch the Process</h2>
+      <div class="media">
+        <!-- Replace with your own hosted video or YouTube embed -->
+        <iframe
+          src="dhampur_video_370b9faced.mp4"
+          title="Walkthrough to the Process of making of Sweetness"
+          allowfullscreen>
+        </iframe>
+        <!-- Optional process flow image -->
+        <!-- <img src="ethanol-flow-diagram.jpg" alt="Ethanol Process Flow Diagram"> -->
+      </div>
+    </section>
+
+    <!-- QA & Compliance -->
+    <section style="margin-top:34px">
+      <h2 class="section-title">Quality & Compliance</h2>
+      <div class="card">
+        <p class="muted">
+          At RBNS Sugar Mill, quality is at the heart of every step in the sugar production process. From sourcing the finest sugarcane to employing advanced refining techniques, we ensure that our sugar meets the highest national and international standards. Our operations strictly adhere to regulatory guidelines, food safety protocols, and environmental norms. Continuous quality checks, modern laboratory testing, and a skilled workforce guarantee that every batch of sugar is pure, safe, and consistent. This commitment to quality and compliance not only builds trust with our customers but also reinforces our reputation as a responsible and reliable producer in the sugar industry.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div>
+        <h3>For Sugar Deal</h3>
+        <p>Business enquiries, long-term offtake, and site visits are welcome.</p>
+      </div>
+      <div class="actions">
+        <a class="btn light" href="mailto:info@rbnssugarmill.com">Email Us</a>
+        <a class="btn outline" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <p class="note">Note: Replace placeholder images (e.g., fermentation.jpg) and figures with actual plant data.</p>
+  </main>
+
+     
+     <footer id="contact">
+  <div style="max-width: 1000px; margin: auto; padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; text-align: left; gap: 2rem;">
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Factory Address</h3>
+      <p>Rai Bahadur Narain Singh Sugar Mill<br>
+      Laksar, Haridwar, Uttarakhand - 247663<br>
+      India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Corporate Office</h3>
+      <p>RBNS Corporate Headquarters<br>
+      B1 Block, Connaught Place,<br>
+      New Delhi - 110001, India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Contact Us</h3>
+      <p>Phone: +91-12345-67890<br>
+      Email: info@rbnssugarmill.com<br>
+      Website: www.rbnssugarmill.com</p>
+    </div>
+
+  </div>
+
+  <div style="background-color: #000; padding: 1rem; text-align: center; color: white;">
+    &copy; 2025 Devansh Kumar, All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
+
+    

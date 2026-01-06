@@ -1,0 +1,1153 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBNS Sugar Mill</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+ 
+    }
+    
+    body {
+  background: 
+    linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), /* opacity layer */
+    url("WhatsApp\ Image\ 2025-08-14\ at\ 22.50.25_1cac8d57.jpg");/* image path yahan de */
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+nav {
+  background-color: rgba(10, 86, 10, 0.8);
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: rgb(248, 248, 245);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 600;
+}
+nav a:hover{
+  text-decoration: underline;
+  color: rgb(197, 203, 38);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0d5f1f;
+  margin-top: 70px;
+}
+
+.top-header .logo {
+  height: 150px;
+  width: auto;
+}
+
+.company-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  text-align: center;
+  color: #a59b08;
+}
+
+.legacy-image-section {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.legacy-img {
+  width: 90%;
+  max-width: 50vh;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section {
+  padding: 4rem 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  color: rgb(0, 0, 0);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.rai img{
+  width: 20%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.card img:hover{
+  box-shadow: 10px 20px 50px rgb(247, 248, 249);
+  scale: 1.1;
+  border-top: #55a2e6;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f2f5f2;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+form label {
+  font-weight: bold;
+  text-align: left;
+}
+
+form input, form select, form textarea {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 0.75rem;
+  background-color: #0d5f1f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+footer {
+  background-color: #0d5f1f;
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+}
+/* Basic styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 10px 20px;
+  color: white;
+  position: relative;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background-color: #333;
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+h2{
+  color: #a59b08;
+}
+h3{
+  color: #a59b08;
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown button style */
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;  /* yaha white kar diya */
+  font-weight: bold;
+  padding: 10px 15px;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+
+/* Hide dropdown content by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(250, 250, 250, 0.864);
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  color: rgb(15, 15, 15);
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Optional hover effect */
+.dropdown-content a:hover {
+  background-color: #323131;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url('images/sugar-mill-bg.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55); /* Dark overlay */
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #f8f8f8;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: #ffcc00;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: #eee;
+}
+
+.hero p span {
+  color: #00ffb3;
+  font-weight: bold;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(45deg, #ff9900, #ff3300);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: linear-gradient(45deg, #ff3300, #ff9900);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 153, 0, 0.7);
+}
+
+.tenders-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+.tenders-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #0d5f1f;
+}
+
+.who-we-are {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  padding: 5rem 8%;
+  background: linear-gradient(135deg, #f5f9f5, #e8f5e9);
+}
+
+.who-content {
+  flex: 1;
+  animation: fadeInLeft 1.5s ease;
+}
+
+.who-content h2 {
+  font-size: 3rem;
+  color: #0d5f1f;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.who-content h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: #a59b08;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  border-radius: 2px;
+}
+
+.who-content p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.who-content button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  background: #0d5f1f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.who-content button:hover {
+  background: #0a4b17;
+  transform: scale(1.05);
+}
+
+.who-image {
+  flex: 1;
+  text-align: center;
+  animation: fadeInRight 1.5s ease;
+}
+
+.who-image img {
+  max-width: 70%;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  transition: 0.4s;
+}
+
+.who-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .who-we-are {
+    flex-direction: column;
+    text-align: center;
+  }
+  .who-content h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+
+.tender-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.tender-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.tender-card h3 {
+  color: #a59b08;
+  margin-bottom: 0.5rem;
+}
+
+.tender-card p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.tender-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 10px 20px;
+  background: #0d5f1f;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.tender-btn:hover {
+  background: #0a4b17;
+}
+
+.notifications-section {
+  padding: 3rem 1rem;
+  background: linear-gradient(to right, #f7fff7, #e9f7ef);
+  text-align: center;
+}
+
+.notifications-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  color: #0d5f1f;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.notifications-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.notification-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+  text-align: left;
+  position: relative;
+}
+
+.notification-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.notification-card h3 {
+  font-size: 1.2rem;
+  color: #0d5f1f;
+  margin-bottom: 0.5rem;
+}
+
+.notification-card p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.notification-card .date {
+  font-size: 0.8rem;
+  color: #777;
+  font-style: italic;
+}
+
+.notification-card a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.5rem 1rem;
+  background: #0d5f1f;
+  color: white;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.notification-card a:hover {
+  background: #0b4d19;
+}
+
+.video-section {
+  position: relative;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(to bottom right, #f2f9f2, #e6f2e6);
+}
+
+.video-container {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-caption {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #0d5f1f;
+  letter-spacing: 1px;
+}
+
+
+.life-rbns {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: linear-gradient(rgba(13,95,31,0.8), rgba(13,95,31,0.8)), url('life-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  border-radius: 12px;
+  margin: 3rem auto;
+}
+
+.life-rbns h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  color: #f8f8f8;
+}
+
+.life-rbns .tagline {
+  font-size: 1.3rem;
+  margin-bottom: 3rem;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.life-card {
+  background: rgba(255,255,255,0.1);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.life-card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+}
+
+.life-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #ffd700;
+}
+
+.life-card p {
+  font-size: 0.95rem;
+  color: #f0f0f0;
+}
+
+.life-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.apply-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #ffd700;
+  color: #0d5f1f;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.apply-btn:hover {
+  background: #f5c400;
+}
+
+
+.weather-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      align-items: center;
+      width: 350px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease-in-out;
+      margin: 40px auto;
+    }
+
+    .weather-card:hover {
+      transform: scale(1.05);
+    }
+    
+    /* City Name */
+    .weather-card h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    /* Temperature */
+    .weather-card h1 {
+      font-size: 60px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    /* Weather Condition */
+    .weather-card p {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    /* Weather Icon */
+    .weather-icon {
+      width: 100px;
+      margin: 15px auto;
+    }
+
+
+  </style>
+</head>
+
+<body>
+  
+  <nav>
+    <div class="navbar">RBNS Sugar Mill</div>
+    <div>
+      <a href="./rbns.web.html">Home</a>
+      <a href="./about.html">About Us</a>
+      <a href="./services.html">Services</a>
+      <a href="./joinus.html">Join Us</a>
+      <a href="#contact">Contact</a>
+    <div class="dropdown">
+      <button class="dropbtn">Leadership</button>
+      <div class="dropdown-content">
+        <a href="./leadership.html#board">Board of Directors</a>
+        <a href="./management.html">Management Team</a>
+      </div>
+    </div>
+  </nav>  <div class="top-header">
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Left" class="logo" />
+    <h1 class="company-name">Rai Bahadur Narain Singh Sugar Mill</h1>
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Right" class="logo" />
+  </div>  <section class="legacy-image-section">
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Since 1932" class="legacy-img" />
+     </section>  
+
+     <!-- Welcome / Hero Section -->
+<section class="hero">
+  <div class="hero-overlay">
+    <h1>Welcome to the Official Website</h1>
+    <h2>Uttarakhand's Leading & Oldest Legacy Holder Sugar Mill</h2>
+    <p>Where we have been providing <span>Sweetness with Trust</span> since 1932</p>
+    <a href="#about" class="hero-btn">Explore More</a>
+  </div>
+</section>
+
+     
+     <section class="section" id="about">
+
+      <!-- Who We Are Section -->
+<section class="who-we-are">
+  <div class="who-content">
+    <h2>Who We Are</h2>
+    <p>
+      Established in <strong>1932</strong>, <b>Rai Bahadur Narain Singh Sugar Mill</b> 
+      stands tall as <strong>Uttarakhand’s largest sugar mill</strong> with a crushing capacity 
+      of <strong>13,000 TCD</strong>. <br><br>
+      With a glorious journey of over 9 decades, we are proudly heading towards our 
+      <strong>100-year legacy in 2032</strong>. Today, RBNS Sugar Mill is not only the 
+      pride of Uttarakhand but also ranks among the <strong>Top 10 Sugar Mills in India</strong>.
+    </p>
+    <button onclick="window.location.href='about.html'">Know More</button>
+  </div>
+  <div class="who-image">
+    <img src="rbsn.legacy.png" alt="RBNS Sugar Mill">
+  </div>
+</section>
+
+
+<section class="notifications-section">
+  <h2>Important Notifications</h2>
+  <div class="notifications-container">
+
+    <div class="notification-card">
+      <h3>Tender Notice</h3>
+      <p>RBNS Sugar Mill invites bids for supply of new cane transport vehicles.</p>
+      <span class="date">Published: 9th Sept 2025</span>
+      <br>
+      <a href="#">Read More</a>
+    </div>
+
+    <div class="notification-card">
+      <h3>Job Opening</h3>
+      <p>Applications invited for the position of Assistant Engineer in Production Department.</p>
+      <span class="date">Published: 7th Sept 2025</span>
+      <br>
+      <a href="./joinus.html" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="notification-card">
+      <h3>Meeting Update</h3>
+      <p>Annual shareholders’ meeting scheduled for 20th Sept 2025 at Head Office, New Delhi.</p>
+      <span class="date">Published: 5th Sept 2025</span>
+      <br>
+      <a href="#">View Details</a>
+    </div>
+
+  </div>
+</section>
+
+
+  <section class="section" id="services">
+    <section id="Our Services" style="
+
+  background-color: #f5f5f5;
+  position: center;
+  background: rgba(255,255,255,0.7);
+  padding: 60px 0px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+">
+  <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: #a59b08;  background: rgba(10, 86, 10, 0.8); /* halka white transparent */
+  padding: 15px;
+  border-radius: 8px;">
+    Our Services
+  </h2>
+    <div class="grid">
+      <div class="card">
+        <a href="ethanol.html">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2022/8/CK/SR/AQ/986732/distillery-process-plant-500x500.jpg" alt="Ethanol Production">
+        </a>
+        <h3>Ethanol Production</h3>
+        <p>Eco-friendly fuel alternatives for a sustainable future.</p>
+      </div>
+      <div class="card">
+        <a href="sugar.html">
+    <img src="https://www.cresth2o.com/uploads/sugarmill.jpg" alt="Sugar Processing" style="cursor:pointer;">
+</a>
+
+        <h3>Sugar Processing</h3>
+        <p>High-quality sugar refined with latest tech and care.</p>
+      </div>
+      <div class="card">
+        <a href="cogen.html">
+        <img src="https://media.istockphoto.com/id/595744458/photo/electric-power-plant.jpg?s=612x612&w=0&k=20&c=G0PeWM_EWCwxTz4w17ttbesiNicKPJDUUf0DfRpWgyY=" alt="Co-Generation">
+        </a>
+        <h3>Co-Generation</h3>
+        <p>Efficient energy utilization through biomass power.</p>
+      </div>
+      
+      <div class="card">
+        <a href="cng.html">
+        <img src="https://images.jdmagicbox.com/v2/comp/pune/t4/020pxx20.xx20.240926070242.n8t4/catalogue/raj-compressed-biogas-cbg-plant-mahalunge-pune-oil-and-natural-gas-corporation-yljbvsbfot-250.jpg" alt="Compressed Natural Gas">
+        </a>
+        <h3>Compressed Natural Gas</h3>
+        <p>We Produce the Compressed Natural Gas at our CBG Plant.</p>
+    </div>
+  </section> 
+  <p style="font-size: 1.1rem; max-width: 800px; margin: auto; color: #333; line-height: 1.6;">
+    At RBNS Sugar Mill, we offer a diverse range of services that extend beyond traditional sugar production. Our commitment to sustainability and innovation drives us to explore new avenues in the sugar industry.
+  </p>
+  <a href="services.html" style="
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+    background-color:#a59b08;
+    color: #f3f7f8;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+  " onmouseover="this.style.backgroundColor='#0b4e18'; this.style.transform='scale(1.05)';" onmouseout="this.style.backgroundColor='#0d5f1f'; this.style.transform='scale(1)';">
+    Learn More
+  </a>
+</section>
+
+    <div class="weather-card">
+    <h2>Laksar</h2>
+    <p>FACTORY</p>
+    <img id="icon" class="weather-icon" src="" alt="Weather Icon">
+    <h1 id="temp">--°C</h1>
+    <p id="condition">Loading...</p>
+    <p id="humidity"></p>
+    <p id="wind"></p>
+    <p id="AQI"></p>
+  </div>
+
+  <script>
+    const ApiKey = "ee58be1eb75e1fde7542668e9743d462"; // yaha apna OpenWeather API key daal
+    const City = "Laksar,IN";
+
+    async function getWeather() {
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${City}&appid=${ApiKey}&units=metric`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        document.getElementById("temp").innerText = `${Math.round(data.main.temp)}°C`;
+        document.getElementById("condition").innerText = data.weather[0].description;
+        document.getElementById("humidity").innerText = `Humidity: ${data.main.humidity}%`;
+        document.getElementById("icon").src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+        document.getElementById("wind").innerText = `Wind Speed: ${data.wind.speed} m/s`;
+      
+
+      } catch (err) {
+        document.getElementById("AQI").innerText = "Error fetching weather";
+      }
+    }
+
+    getWeather();
+  </script>
+  
+  
+  <!-- Video Section -->
+<section class="video-section">
+  <h2>Life at RBNS - Watch Our Journey</h2>
+  <div class="video-container">
+    <video controls poster="thumbnail.jpg">
+      <source src="dhampur_video_370b9faced.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+
+
+<!-- Mr. RBNS Chatbot -->
+<div id="chatbot-container" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;">
+  
+  <!-- Chatbot Box -->
+  <div id="chatbot-box" style="
+    width: 350px;
+    height: 430px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);">
+    
+    
+    <!-- Header -->
+    <div style="background-color: #4CAF50; color: white; padding: 10px; border-radius: 10px 10px 0 0;">
+      <strong>🤖 Mr. RBNS</strong>
+    </div>
+    
+    <!-- Messages -->
+    <div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-family: Arial, sans-serif; font-size: 14px;">
+      <div><strong>Mr. RBNS:</strong> Namaste! Main aapka sugar mill assistant hu. Aap kya jaana chahte ho?</div>
+    </div>
+    
+    <!-- Input -->
+    <div style="display: flex; border-top: 1px solid #ccc;">
+      <input type="text" id="user-input" placeholder="Type your message..." style="flex: 1; padding: 8px; border: none; outline: none;">
+      <button id="send-btn" style="background-color: #4CAF50; color: white; border: none; padding: 8px 12px; cursor: pointer;">Send</button>
+    </div>
+  </div>
+  
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-button" style="
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;">
+    <!-- Chatbot icon -->
+<div id="chatbot-icon" onclick="toggleChat()">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" 
+         alt="Mr. RBNS" 
+         style="width:50px; height:50px; border-radius:50%;">
+</div>
+
+  </button>
+</div>
+
+<script>
+  const chatbotBtn = document.getElementById("chatbot-button");
+  const chatbotBox = document.getElementById("chatbot-box");
+  const sendBtn = document.getElementById("send-btn");
+  const userInput = document.getElementById("user-input");
+  const chatMessages = document.getElementById("chat-messages");
+
+  chatbotBtn.addEventListener("click", () => {
+    chatbotBox.style.display = chatbotBox.style.display === "none" ? "flex" : "none";
+  });
+
+  sendBtn.addEventListener("click", sendMessage);
+  userInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") sendMessage();
+  });
+
+  function sendMessage() {
+    const message = userInput.value.trim();
+    if (message === "") return;
+
+    // Show user message
+    chatMessages.innerHTML += `<div><strong>You:</strong> ${message}</div>`;
+    userInput.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Generate reply (Demo Logic)
+    let reply = "Mujhe samajh nahi aaya. Kya aap apna sawal dobara puchenge?";
+    if (message.toLowerCase().includes("history")) {
+      reply = "RBNS Sugar Mill ki sthapna 1932 mein Rai Bahadur Narain Singh ji ne ki thi.";
+    } else if (message.toLowerCase().includes("contact")) {
+      reply = "Aap humein email kar sakte hain: info@rbnssugar.com";
+    } else if (message.toLowerCase().includes("product")) {
+      reply = "Hum sugar, molasses aur bagasse produce karte hain.";
+    } else if (message.toLowerCase().includes("hello") || message.toLowerCase().includes("hi")) {
+      reply = "Namaste! Main Mr. RBNS hoon, aapka sugar mill assistant.";
+    } else if (message.toLowerCase().includes("who develope this site")) {
+      reply = "This website is developed by Mr. Devansh Chaudhary and this is the first site in sugar industry to have an Chat Bot Box, it means me.";
+    }
+
+    // Show reply
+    setTimeout(() => {
+      chatMessages.innerHTML += `<div><strong>Mr. RBNS:</strong> ${reply}</div>`;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 500);
+  }
+</script>
+
+<div style="display: flex; justify-content: center; margin: 20px 0;">
+<iframe 
+
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3486.123456789!2d77.999999!3d29.933333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390eabcd123456%3A0xabcdef123456!2sRBNS%20Sugar%20Mill%20Laksar!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin" 
+  width="50%" 
+  height="200" 
+  style="border:0;" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+
+<!-- Life in RBNS Section -->
+<section class="life-rbns">
+  <h2>✨ Life at RBNS</h2>
+  <p class="tagline">To be the part of Uttarakhand's Largest Sugar Mill</p>
+
+  <div class="life-grid">
+    <div class="life-card">
+      <img src="https://www.shutterstock.com/shutterstock/videos/1088498627/thumb/1.jpg?ip=x480" alt="Teamwork">
+      <h3>Teamwork</h3>
+      <p>We believe in collaboration, respect, and achieving milestones together.</p>
+    </div>
+
+    <div class="life-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEnlGBz-U7d46TTiZioUr4qzjGJbMurRBKEg&s" alt="Innovation">
+      <h3>Innovation</h3>
+      <p>With modern technology, we lead the way in sustainable sugar production.</p>
+    </div>
+
+    <div class="life-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMKyM4zwBjaFlS-4zNQ8yFnoIKSD7UE2UHhA&s" alt="Growth">
+      <h3>Growth</h3>
+      <p>At RBNS, employees experience both professional and personal growth.</p>
+    </div>
+  </div>
+
+  <a href="./joinus.html" class="apply-btn">Apply Now</a>
+</section>
+
+
+<!-- Current Tenders Section -->
+<section class="tenders-section">
+  <h2>📑 Current Tenders</h2>
+  <div class="tender-list">
+
+    <div class="tender-card">
+      <h3>Supply of Cane Carrier Chains</h3>
+      <p><strong>Closing Date:</strong> 30 Sept 2025</p>
+      <p><strong>Tender ID:</strong> RBNS/TND/2025/001</p>
+      <a href="./tender.html" class="tender-btn">Apply for Tender</a>
+    </div>
+
+    <div class="tender-card">
+      <h3>Maintenance of Boiler Plant</h3>
+      <p><strong>Closing Date:</strong> 15 Oct 2025</p>
+      <p><strong>Tender ID:</strong> RBNS/TND/2025/002</p>
+      <a href="./tender.html" class="tender-btn">Apply for Tender</a>
+    </div>
+
+    <div class="tender-card">
+      <h3>Supply of Safety Helmets & PPE Kits</h3>
+      <p><strong>Closing Date:</strong> 25 Oct 2025</p>
+      <p><strong>Tender ID:</strong> RBNS/TND/2025/003</p>
+      <a href="./tender.html" class="tender-btn">Apply for Tender</a>
+    </div>
+
+  </div>
+</section>
+
+
+
+<footer id="contact">
+  <div style="max-width: 1000px; margin: auto; padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; text-align: left; gap: 2rem;">
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Factory Address</h3>
+      <p>Rai Bahadur Narain Singh Sugar Mill<br>
+      Laksar, Haridwar, Uttarakhand - 247663<br>
+      India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Corporate Office</h3>
+      <p>RBNS Corporate Headquarters<br>
+      B1 Block, Connaught Place,<br>
+      New Delhi - 110001, India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Contact Us</h3>
+      <p>Phone: +91-12345-67890<br>
+      Email: info@rbnssugarmill.com<br>
+      Website: www.rbnssugarmill.com</p>
+    </div>
+
+  </div>
+
+  <div style="background-color: black; padding: 1rem; text-align: center; color: #a59b08;">
+    &copy; 2025 Devansh Kumar, All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>

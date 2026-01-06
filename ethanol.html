@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBNS Sugar Mill</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+ 
+    }
+    
+    body {
+  background: 
+    linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), /* opacity layer */
+    url("ChatGPT\ Image\ Aug\ 10\,\ 2025\,\ 12_44_03\ AM.png"); /* image path yahan de */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+nav {
+  background-color: rgba(10, 86, 10, 0.8);
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: rgb(248, 248, 245);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 600;
+}
+nav a:hover{
+  text-decoration: underline;
+  color: rgb(197, 203, 38);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0d5f1f;
+  margin-top: 70px;
+}
+
+.top-header .logo {
+  height: 150px;
+  width: auto;
+}
+
+.company-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  text-align: center;
+  color: #a59b08;
+}
+
+.legacy-image-section {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.legacy-img {
+  width: 90%;
+  max-width: 50vh;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.rai img{
+  width: 20%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.card img:hover{
+  box-shadow: 10px 20px 50px rgb(247, 248, 249);
+  scale: 1.1;
+  border-top: #55a2e6;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f2f5f2;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+form label {
+  font-weight: bold;
+  text-align: left;
+}
+
+form input, form select, form textarea {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 0.75rem;
+  background-color: #0d5f1f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+footer {
+  background-color: #0d5f1f;
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+}
+/* Basic styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 10px 20px;
+  color: white;
+  position: relative;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background-color: #333;
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+:root{
+      --primary:#0d5f1f;
+      --accent:#a59b08;
+      --ink:#222;
+      --bg:#fffaf0;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --ring:rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:'Montserrat',sans-serif; color:var(--ink); background:var(--bg);
+    }
+    /* Top bar (simple, you can swap with your site navbar) */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(0,0,0,.85); color:#fff;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 20px;
+    }
+    .topbar .brand{font-weight:700; letter-spacing:.3px}
+    .topbar a{color:#fff; text-decoration:none; margin-left:18px; font-weight:600}
+    .topbar a:hover{color:#d1fae5; text-decoration:underline}
+
+    /* Hero */
+    .hero{
+      min-height:38vh;
+      background:url('ethanol-hero.jpg') center/cover no-repeat, linear-gradient(120deg,#083a12,#0d5f1f);
+      display:grid; place-items:center; text-align:center; color:#fff; position:relative;
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0; background:rgba(0,0,0,.35);
+    }
+    .hero-inner{position:relative; padding:60px 16px; max-width:1100px}
+    .hero h1{margin:0 0 10px; font-size:clamp(28px,4vw,44px); font-weight:700; color: #a59b08;}
+    .hero p{margin:0 auto; max-width:850px; font-size:clamp(14px,2vw,18px); opacity:.95}
+
+    /* Container & sections */
+    .container{max-width:1100px; margin:0 auto; padding:48px 16px}
+    h2.section-title{
+      font-size:clamp(22px,3vw,30px); margin:0 0 18px; color:var(--primary)
+    }
+    .muted{color:var(--muted)}
+
+    /* Fast facts */
+    .facts{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    }
+    .fact{
+      background:var(--card); border-radius:14px; padding:18px 16px;
+      box-shadow:0 10px 30px var(--ring); text-align:center;
+    }
+    .fact .kicker{font-size:12px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase}
+    .fact .value{font-size:28px; font-weight:700; color:var(--accent); margin:8px 0 4px}
+    .fact .desc{font-size:14px; color:var(--ink)}
+
+    /* Process timeline */
+    .timeline{
+      display:grid; gap:18px; margin-top:16px;
+    }
+    .step{
+      display:grid; grid-template-columns:140px 1fr; gap:16px;
+      background:var(--card); border-radius:14px; padding:16px; box-shadow:0 8px 24px var(--ring);
+      align-items:center;
+    }
+    .step img{
+      width:100%; height:100px; object-fit:cover; border-radius:10px;
+      background:#e5e7eb;
+    }
+    .step h3{margin:0 0 6px; font-size:18px}
+    .step p{margin:0; color:var(--muted); line-height:1.6}
+
+    /* Applications & Sustainability cards */
+    .grid-2{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:18px;
+    }
+    .card{
+      background:var(--card); border-radius:14px; padding:18px; box-shadow:0 8px 24px var(--ring);
+    }
+    .card ul{margin:10px 0 0 18px}
+    .card li{margin:6px 0}
+
+    /* Media */
+    .media{margin-top:8px; display:grid; gap:12px}
+    .media iframe, .media img{
+      width:100%; height:360px; border:0; border-radius:12px; background:#000;
+    }
+
+    /* CTA */
+    .cta{
+      margin-top:24px; background:linear-gradient(120deg,#0d5f1f,#063010);
+      color:#fff; border-radius:16px; padding:24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+      box-shadow:0 12px 36px rgba(13,95,31,.35);
+    }
+    .cta h3{margin:0; font-size:22px}
+    .cta p{margin:0; opacity:.95}
+    .cta .actions{margin-left:auto; display:flex; gap:10px}
+    .btn{
+      display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; text-decoration:none
+    }
+    .btn.light{background:#f3f4f6; color:#111}
+    .btn.outline{border:2px solid #d1fae5; color:#fff}
+
+    /* Footer note */
+    .note{font-size:12px; color:var(--muted); margin-top:10px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .facts{grid-template-columns:1fr 1fr}
+      .grid-2{grid-template-columns:1fr}
+      .step{grid-template-columns:1fr}
+      .step img{height:180px}
+    }
+    @media (max-width:560px){
+      .facts{grid-template-columns:1fr}
+      .media iframe, .media img{height:240px}
+      .cta{flex-direction:column; align-items:flex-start}
+      .cta .actions{margin-left:0}
+    }
+  
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown button style */
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;  /* yaha white kar diya */
+  font-weight: bold;
+  padding: 10px 15px;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+
+/* Hide dropdown content by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(250, 250, 250, 0.864);
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  color: rgb(15, 15, 15);
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Optional hover effect */
+.dropdown-content a:hover {
+  background-color: #323131;
+}
+h2{
+    color: #a59b08;
+}
+h3{
+    color: #a59b08;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="navbar">RBNS Sugar Mill</div>
+    <div>
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About Us</a>
+      <a href="./services.html">Services</a>
+      <a href="./joinus.html">Join Us</a>
+      <a href="#contact">Contact</a>
+    <div class="dropdown">
+      <button class="dropbtn">Leadership</button>
+      <div class="dropdown-content">
+        <a href="./leadership.html#board">Board of Directors</a>
+        <a href="./management.html">Management Team</a>
+      </div>
+    </div>
+  </nav>  <div class="top-header">
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Left" class="logo" />
+    <h1 class="company-name">Rai Bahadur Narain Singh Sugar Mill</h1>
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Right" class="logo" />
+  </div>  <section class="legacy-image-section">
+    
+     </section>  
+
+     <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Ethanol Production</h1>
+      <p>
+        From sustainable molasses to high-purity fuel-grade ethanol — RBNS Sugar Mill’s
+        state-of-the-art distillery delivers quality, consistency, and cleaner energy.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Intro + Facts -->
+    <section>
+      <h2 class="section-title">Overview & Fast Facts</h2>
+      <p class="muted">
+        Ethanol is a renewable biofuel produced from molasses — a co-product of sugar manufacturing.
+        Our integrated distillery converts agricultural outputs into cleaner energy that supports
+        India’s blending programs and industrial demand.
+      </p>
+
+      <div class="facts" style="margin-top:14px">
+        <div class="fact">
+          <div class="kicker">Plant Capacity</div>
+          <div class="value">120 KLPD</div>
+          <div class="desc">Fuel-grade ethanol (replace with actual)</div>
+        </div>
+        <div class="fact">
+          <div class="kicker">Purity</div>
+          <div class="value">99.9%</div>
+          <div class="desc">Anhydrous ethanol via molecular sieves</div>
+        </div>
+        <div class="fact">
+          <div class="kicker">Feedstock</div>
+          <div class="value">Molasses</div>
+          <div class="desc">C-heavy / B-heavy (as applicable)</div>
+        </div>
+      </div>
+      <div class="note">* Update figures with your verified specifications.</div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section style="margin-top:34px">
+      <h2 class="section-title">Production Process</h2>
+      <div class="timeline">
+        <div class="step">
+          <img src="https://resize.indiatv.in/resize/newbucket/400_-/2023/09/16940618241002078_g20_biofuels_explainer_39155.webp" alt="Molasses Handling">
+          <div>
+            <h3>1) Molasses Handling & Dilution</h3>
+            <p>
+              Stored molasses is filtered and diluted with process water to create
+              a fermentable mash with controlled Brix and pH.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://lh6.googleusercontent.com/proxy/vhFx9YTd-hSob6gEgCrNtxY1UqFGJvFo-8vbnNKA6R1i06dNAY4pEQpMkcwT0voRiT18zRRwB0n3T3cXvtkROqa4lroSsarWef_cmIW9eHgvesJ622399EvjGZPvgty1KyDelWYo4g" alt="Fermentation">
+          <div>
+            <h3>2) Fermentation</h3>
+            <p>
+              Selected yeast strains convert sugars to ethanol and CO₂ in temperature-controlled fermenters,
+              typically within 24–48 hours.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://simulatelive.com/images/page/817/article_full/1551168429_Depositphotos_4844108_origi.jpg" alt="Distillation">
+          <div>
+            <h3>3) Multi-Column Distillation</h3>
+            <p>
+              Beer column followed by rectification removes impurities and concentrates ethanol to ~95% v/v.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://www.membranegroupindia.com/wp-content/uploads/2020/05/sugar.jpg" alt="Dehydration">
+          <div>
+            <h3>4) Dehydration (Anhydrous)</h3>
+            <p>
+              Molecular sieve dehydration upgrades to 99.9% fuel-grade ethanol suitable for E10/E20 blending.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <img src="https://as1.ftcdn.net/jpg/02/63/74/54/1000_F_263745423_7dHXL55w8jLvcrkeTHX1MKsgKzYQzDGx.jpg" alt="Storage & Dispatch">
+          <div>
+            <h3>5) Storage & Dispatch</h3>
+            <p>
+              Product is stored in certified tanks and dispatched to OMCs/industrial clients with full documentation and quality traceability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Applications & Sustainability -->
+    <section style="margin-top:34px">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:6px">Applications</h2>
+          <ul>
+            <li>Fuel blending programs (E10 / E20)</li>
+            <li>Industrial solvents and pharma intermediates</li>
+            <li>Sanitizers, cosmetics, and chemical industry</li>
+            <li>Renewable & circular economy initiatives</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:6px">Sustainability</h2>
+          <ul>
+            <li>Bagasse/biomass-based steam & power integration</li>
+            <li>Condensate & process water recovery</li>
+            <li>Zero-liquid-discharge aligned effluent treatment</li>
+            <li>Lower lifecycle carbon intensity vs. fossil fuels</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media (Video / Diagram) -->
+    <section style="margin-top:34px">
+      <h2 class="section-title">Watch the Process</h2>
+      <div class="media">
+        <!-- Replace with your own hosted video or YouTube embed -->
+        <iframe
+          src="dhampur_video_370b9faced.mp4"
+          title="Ethanol Production – Process Walkthrough"
+          allowfullscreen>
+        </iframe>
+        <!-- Optional process flow image -->
+        <!-- <img src="ethanol-flow-diagram.jpg" alt="Ethanol Process Flow Diagram"> -->
+      </div>
+    </section>
+
+    <!-- QA & Compliance -->
+    <section style="margin-top:34px">
+      <h2 class="section-title">Quality & Compliance</h2>
+      <div class="card">
+        <p class="muted">
+          Every batch undergoes stringent lab testing for purity, moisture, and denaturant levels.
+          Operations align with applicable excise norms, BIS specifications (as relevant), and safety SOPs.
+          Documentation includes batch traceability, CoAs, and audit readiness.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div>
+        <h3>Partner with RBNS for Ethanol Supply</h3>
+        <p>Business enquiries, long-term offtake, and site visits are welcome.</p>
+      </div>
+      <div class="actions">
+        <a class="btn light" href="mailto:info@rbnssugarmill.com">Email Us</a>
+        <a class="btn outline" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <p class="note">Note: Replace placeholder images (e.g., fermentation.jpg) and figures with actual plant data.</p>
+  </main>
+
+     
+     <footer id="contact">
+  <div style="max-width: 1000px; margin: auto; padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; text-align: left; gap: 2rem;">
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Factory Address</h3>
+      <p>Rai Bahadur Narain Singh Sugar Mill<br>
+      Laksar, Haridwar, Uttarakhand - 247663<br>
+      India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Corporate Office</h3>
+      <p>RBNS Corporate Headquarters<br>
+      B1 Block, Connaught Place,<br>
+      New Delhi - 110001, India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Contact Us</h3>
+      <p>Phone: +91-12345-67890<br>
+      Email: info@rbnssugarmill.com<br>
+      Website: www.rbnssugarmill.com</p>
+    </div>
+
+  </div>
+
+  <div style="background-color: #0a0a0a; padding: 1rem; text-align: center; color: white;">
+    &copy; 2025 Devansh Kumar, All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
+
+    

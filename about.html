@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBNS Sugar Mill</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+ 
+    }
+    
+    body {
+  background: 
+    linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), /* opacity layer */
+    url("rbns.BK1.png"); /* image path yahan de */
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+nav {
+  background-color: rgba(10, 86, 10, 0.8);
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: rgb(248, 248, 245);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 600;
+}
+nav a:hover{
+  text-decoration: underline;
+  color: rgb(197, 203, 38);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0d5f1f;
+  margin-top: 70px;
+}
+
+.top-header .logo {
+  height: 150px;
+  width: auto;
+}
+
+.company-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  text-align: center;
+  color: #a59b08;
+}
+
+.legacy-image-section {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.legacy-img {
+  width: 90%;
+  max-width: 50vh;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: #f5f5f5;
+  position: center;
+  background: rgba(255,255,255,0.7);
+  padding: 60px 20px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.rai img{
+  width: 20%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.card img:hover{
+  box-shadow: 10px 20px 50px rgb(247, 248, 249);
+  scale: 1.1;
+  border-top: #55a2e6;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f2f5f2;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+form label {
+  font-weight: bold;
+  text-align: left;
+}
+
+form input, form select, form textarea {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 0.75rem;
+  background-color: #0d5f1f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+footer {
+  background-color: #0d5f1f;
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+  width: 100%;
+  margin: 0%;
+  margin-top: auto;
+}
+/* Basic styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 10px 20px;
+  color: white;
+  position: relative;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background-color: #333;
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown button style */
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;  /* yaha white kar diya */
+  font-weight: bold;
+  padding: 10px 15px;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+
+/* Hide dropdown content by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(250, 250, 250, 0.864);
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  color: rgb(15, 15, 15);
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Optional hover effect */
+.dropdown-content a:hover {
+  background-color: #323131;
+}
+h2{
+    color: #a59b08;
+}
+h3{
+    color: #a59b08;
+}
+
+
+  </style>
+</head>
+<body>
+  
+  <nav>
+    <div class="navbar">RBNS Sugar Mill</div>
+    <div>
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About Us</a>
+      <a href="./services.html">Services</a>
+      <a href="./joinus.html">Join Us</a>
+      <a href="#contact">Contact</a>
+    <div class="dropdown">
+      <button class="dropbtn">Leadership</button>
+      <div class="dropdown-content">
+        <a href="./leadership.html#board">Board of Directors</a>
+        <a href="./management.html">Management Team</a>
+      </div>
+    </div>
+  </nav>  <div class="top-header">
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Left" class="logo" />
+    <h1 class="company-name">Rai Bahadur Narain Singh Sugar Mill</h1>
+    <img src="ChatGPT Image Aug 7, 2025, 03_44_48 PM.png" alt="Logo Right" class="logo" />
+  </div> 
+  
+    <section class="legacy-image-section">
+    <img src="rbsn.legacy.png" alt="Since 1932" class="legacy-img" />
+     </section>  
+     
+     <section class="section" id="about">
+    
+    <h2>WHO WE ARE</h2>
+    <p>Rai Bahadur Narain Singh Sugar Mill, established in 1932, stands as a legacy institution in India’s sugar industry — built on the vision of Rai Bahadur Narain Singh Ji, a visionary leader born into a humble farmer family. His deep understanding of agricultural challenges and commitment to rural empowerment laid the foundation of a mill that today supports thousands of farmers and drives sustainable industrial growth in Northern India.Located in Laksar, Uttarakhand, the mill operates with a crushing capacity of 10,000 TCD and an advanced 120 KLPD distillery, integrating modern technology with traditional values. Our mission has always been to uplift the farming community, create transparent trade practices, and deliver quality products that reflect purity and trust.
+
+Over nine decades, RBNS Sugar Mill has remained committed to “Sweetness with Trust” — a motto that goes beyond sugar. It represents our promise of fairness to farmers, quality to consumers, and integrity in business. Under the guidance of strong leadership and a passionate team, we continue to evolve — with a focus on renewable energy, green ethanol, and rural development.
+
+Rai Bahadur Narain Singh Ji’s legacy lives on — not just in infrastructure or industry, but in the lakhs of farmers whose lives have been transformed by his vision of empowerment through self-reliance and unity.</p>
+  </section>
+
+  <section class="section" id="history">
+    <h2>Our Legacy</h2>
+    <h2 style="margin-top: 25;">Since 1932 - “Sweetness With Trust”</h2>
+    <div class="rai img">
+      <img src="Screenshot 2025-08-09 160707.png" alt="Rai Bahadur Narain Singh Ji">
+      <p style="margin-bottom: 25px;">Rai Bahadur Narain Singh Ji</p>
+    </div>
+    <h2 style="margin-top: 25;">A Legacy of Innovation,Dedication, and Trust in the Indian Sugar Industry</h2>
+    <p class="content-text">The Story of Rai Bahadur Narain Singh Sugar Mill
+      The legacy of Rai Bahadur Narain Singh Sugar Mill is deeply rooted in the vision, courage, and leadership of Rai
+      Bahadur Narain Singh Ji, a visionary entrepreneur and philanthropist whose contributions transformed the
+      agricultural and industrial landscape of Northern India.
+
+      In the early 20th century, sugarcane cultivation was the primary livelihood for thousands of farmers in the
+      region, but there was no modern infrastructure to process the crop on a large scale. Rai Bahadur Narain Singh Ji,
+      known for his forward-thinking and community-driven approach, recognized both the economic potential and the
+      social responsibility of establishing a sugar mill. His mission was clear — to empower farmers, generate
+      employment, and bring industrial progress to rural Punjab.
+
+      With his relentless dedication, the Rai Bahadur Narain Singh Sugar Mill was established in 1932, at a time when
+      industrial projects of this scale were rare in rural India. The mill was equipped with the latest machinery of the
+      era, making it one of the most advanced sugar processing units in the region. Farmers were encouraged to adopt
+      better agricultural practices, and the mill provided them with a secure market for their sugarcane, ensuring fair
+      prices and timely payments — a revolutionary concept at that time.
+
+      Rai Bahadur Narain Singh Ji’s philosophy went beyond business. He believed that industrial growth must go
+      hand-in-hand with welfare and community development. Under his guidance, housing colonies for workers were built,
+      healthcare facilities were provided, and educational initiatives were supported for the children of employees. His
+      name became synonymous with trust, integrity, and social upliftment.
+
+      Through the decades, the mill has stood as a symbol of progress, weathering the challenges of changing markets and
+      evolving technologies. Today, Rai Bahadur Narain Singh Sugar Mill continues to operate with the same spirit of
+      excellence and service, honoring the vision of its founder. The commitment to quality production, sustainable
+      practices, and community welfare remains at the heart of its operations.
+
+      From a single man’s dream in 1932 to a landmark institution today, our journey is a tribute to Rai Bahadur Narain
+      Singh Ji — a leader who believed that true legacy is built not just in profits, but in the lives touched and
+      transformed.</p>
+
+    <section id="our-legacy">
+      <h2 style="margin-top: 25" ;>Have a Look</h2>
+      <video width="60%" controls>
+        <source src="dhampur_video_370b9faced.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <body>
+
+  <footer id="contact">
+  <div style="max-width: 1000px; margin: auto; padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; text-align: left; gap: 2rem;">
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Factory Address</h3>
+      <p>Rai Bahadur Narain Singh Sugar Mill<br>
+      Laksar, Haridwar, Uttarakhand - 247663<br>
+      India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Corporate Office</h3>
+      <p>RBNS Corporate Headquarters<br>
+      B1 Block, Connaught Place,<br>
+      New Delhi - 110001, India</p>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <h3>Contact Us</h3>
+      <p>Phone: +91-12345-67890<br>
+      Email: info@rbnssugarmill.com<br>
+      Website: www.rbnssugarmill.com</p>
+    </div>
+
+  </div>
+
+  <div style="background-color: #0a0a0a; padding: 1rem; text-align: center; color: #a59b08;">
+    &copy; 2025 Devansh Kumar, All Rights Reserved.
+  </div>
+</footer>
+    </body>
+</body>
+</html>
